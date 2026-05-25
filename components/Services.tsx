@@ -1,8 +1,8 @@
 "use client";
-
+ 
 import React from "react";
 import Section from "./Section";
-import { Code, Globe, Link, Cpu } from "lucide-react";
+import { Code, Globe, Cpu, Layers, Wrench } from "lucide-react";
 import { motion } from "framer-motion";
 
 interface ServiceItem {
@@ -14,47 +14,58 @@ interface ServiceItem {
 
 const services: ServiceItem[] = [
   {
-    icon: <Globe className="h-6 w-6 text-primary-500" />,
-    title: "Full-Stack Web Development",
-    description: "Architecting end-to-end, highly responsive dynamic web applications custom-tailored to solve business bottlenecks. Leveraging the MERN Stack, Next.js, and cloud ecosystems.",
+    icon: <Code className="h-6 w-6 text-primary-500" />,
+    title: "Frontend Development",
+    description: "I build clean, responsive, and interactive user interfaces using React.js, Next.js, and Tailwind CSS that work perfectly on all devices.",
     features: [
-      "Next.js Server Side Rendering (SSR)",
-      "Robust Node.js & Express.js Backends",
-      "Dynamic State Management (Redux/Context)",
-      "Real-time database integration",
-    ],
-  },
-  {
-    icon: <Code className="h-6 w-6 text-secondary-500" />,
-    title: "Frontend Engineering & UI/UX",
-    description: "Building breathtakingly modern, modular, and fast-loading web interfaces. Specializing in responsive grids, semantic markup, and fluid interactions.",
-    features: [
+      "Responsive Layouts",
+      "Next.js Performance Optimization",
       "Tailwind CSS Utility Styling",
-      "Framer Motion Micro-Animations",
-      "Mobile-First Responsive Design",
-      "Lighthouse Page-Speed Optimization",
-    ],
-  },
-  {
-    icon: <Link className="h-6 w-6 text-primary-500" />,
-    title: "API Development & Integration",
-    description: "Structuring clean, optimized RESTful and GraphQL endpoints, combined with third-party service connections like EmailJS, Stripe, Google Maps, and Auth systems.",
-    features: [
-      "Secure Endpoint Engineering",
-      "Third-Party Service Integration",
-      "Real-time Event Webhooks",
-      "JSON Web Token (JWT) Security",
+      "Modern State & Interactions",
     ],
   },
   {
     icon: <Cpu className="h-6 w-6 text-secondary-500" />,
-    title: "Database Architecture & DevOps",
-    description: "Structuring reliable, scalable database schemas (MongoDB, Supabase, Firebase) and organizing team delivery pipelines using Git flow and Azure DevOps workflows.",
+    title: "Backend Development",
+    description: "I develop secure and scalable REST APIs and server-side logic using Node.js and Express.js connected to MongoDB databases.",
     features: [
-      "MongoDB & PostgreSQL Modeling",
-      "Firebase/Supabase Integration",
-      "Version Control & Branch Management",
-      "Azure DevOps Build/Deploy Workflows",
+      "RESTful API Development",
+      "Secure JWT Token Auth",
+      "MongoDB Database Modeling",
+      "Robust Server-Side Logic",
+    ],
+  },
+  {
+    icon: <Globe className="h-6 w-6 text-primary-500" />,
+    title: "Full Stack Web Apps",
+    description: "From database design to UI — I deliver complete, production-ready web applications tailored to your business needs.",
+    features: [
+      "End-to-End MERN Development",
+      "Complete Component Architecture",
+      "Dynamic Database Integration",
+      "Seamless API Communications",
+    ],
+  },
+  {
+    icon: <Layers className="h-6 w-6 text-secondary-500" />,
+    title: "Website UI Design",
+    description: "I design modern, visually appealing layouts with a focus on user experience, performance, and clean code.",
+    features: [
+      "Modern Grid Systems",
+      "Responsive User Experience",
+      "Pixel-Perfect Consistency",
+      "Tailwind Theme Harmonization",
+    ],
+  },
+  {
+    icon: <Wrench className="h-6 w-6 text-primary-500" />,
+    title: "Bug Fixing & Optimization",
+    description: "I troubleshoot and fix issues in existing projects and optimize performance for faster load times and better user experience.",
+    features: [
+      "Logic Issue Debugging",
+      "Page Speed Tuning",
+      "Code Refactoring",
+      "Responsive Layout Fixing",
     ],
   },
 ];

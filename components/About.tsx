@@ -2,30 +2,9 @@
 
 import React from "react";
 import Section from "./Section";
-import { GraduationCap, Award, Briefcase } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function About() {
-  const stats = [
-    {
-      icon: <GraduationCap className="h-6 w-6 text-primary-500" />,
-      title: "Academic Background",
-      desc: "BS Software Engineering",
-      subDesc: "IIU Islamabad",
-    },
-    {
-      icon: <Briefcase className="h-6 w-6 text-emerald-500" />,
-      title: "Focus Areas",
-      desc: "Full Stack & DevOps",
-      subDesc: "MERN Stack Specialist",
-    },
-    {
-      icon: <Award className="h-6 w-6 text-secondary-500" />,
-      title: "Core Philosophy",
-      desc: "Scalable Solutions",
-      subDesc: "Clean & Maintainable Code",
-    },
-  ];
 
   const cardVariants = {
     hover: { 
@@ -36,25 +15,17 @@ export default function About() {
     },
   };
 
-  const iconVariants = {
-    hover: { 
-      rotate: 15, 
-      scale: 1.15,
-      transition: { type: "spring" as const, stiffness: 300, damping: 15 }
-    },
-  };
-
   return (
     <Section id="about" className="bg-neutral-50/50 dark:bg-neutral-900/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-xs font-bold text-primary-600 dark:text-primary-400 uppercase tracking-widest mb-3">
+          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-primary-500/10 text-primary-600 dark:text-primary-400 border border-primary-500/20 mb-4 tracking-wider uppercase">
+            🚀 Bio
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-white">
             About Me
           </h2>
-          <p className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-white">
-            Driven by Passion, Guided by Software Engineering Principles
-          </p>
           <div className="mt-4 h-1 w-12 bg-primary-500 rounded-full mx-auto" />
         </div>
 
@@ -65,76 +36,86 @@ export default function About() {
               Who is Muhammad Yaseen?
             </h3>
             
-            <p className="text-neutral-600 dark:text-slate-300 leading-relaxed">
-              I am a dedicated **Mid-level Web Developer** and Software Engineer with a solid academic pedigree. I completed my higher secondary education (FSc Pre-Engineering) at Concordia College Nowshera, nurturing a deep analytical mindset, and later completed my Bachelor of Science in Software Engineering at the **International Islamic University Islamabad (IIUI)**. This rigorous engineering background structured my command of core paradigms, clean architecture, and highly normalized database designs.
+            <p className="text-neutral-600 dark:text-slate-300 leading-relaxed text-base">
+              {"I'm Muhammad Yaseen, a passionate Full Stack Developer with 1–2 years of hands-on experience building dynamic and responsive web applications. I specialize in the MERN Stack — MongoDB, Express.js, React, and Node.js — along with modern tools like Next.js and Tailwind CSS."}
             </p>
 
-            <p className="text-neutral-600 dark:text-slate-300 leading-relaxed">
-              Currently, I engineer robust web solutions as a **Mid-level Web Developer at ProWeb Technologies**, accumulating **1.5+ years of professional industry experience**. I specialize in bridging fluid frontend creativity with scalable backend microservices, mastering the MERN stack alongside modern Next.js 15, Supabase, and automated deployment architectures utilizing Azure DevOps and CI/CD pipelines.
+            <p className="text-neutral-600 dark:text-slate-300 leading-relaxed text-base">
+              {"I love turning complex problems into simple, clean, and user-friendly solutions. Whether it's crafting a smooth frontend experience or designing a robust backend API, I bring dedication and attention to detail to everything I build."}
             </p>
 
-            <p className="text-neutral-600 dark:text-slate-300 leading-relaxed">
-              I thrive in highly collaborative team environments where I actively manage modern Git workflows, participate in peer review pull requests, and resolve complex debugging bottlenecks. Continuous improvement is at the core of my professional development; I am constantly exploring cutting-edge web technologies to engineer highly available, scalable solutions that solve real business challenges.
+            <p className="text-neutral-600 dark:text-slate-300 leading-relaxed text-base">
+              {"When I'm not coding, I'm always exploring new technologies and sharpening my skills to stay ahead in this fast-moving industry."}
             </p>
-
-            {/* Career Goals Block */}
-            <div className="p-5 rounded-2xl bg-white dark:bg-dark-card border border-neutral-200/60 dark:border-white/5 shadow-sm">
-              <h4 className="text-sm font-bold text-neutral-800 dark:text-neutral-200 uppercase tracking-wider mb-2">
-                My Career Vision & Goals
-              </h4>
-              <p className="text-sm text-neutral-600 dark:text-slate-300 leading-relaxed">
-                My goal is to construct robust, high-performance, and secure digital products that deliver substantial value to end-users and businesses alike. I aspire to deepen my understanding of enterprise software design, microservices architecture, and cloud deployment pipelines, eventually leading technical teams to create high-impact products.
-              </p>
-            </div>
           </div>
 
-          {/* Quick Stats Grid */}
+          {/* Quick Info Grid */}
           <div className="lg:col-span-5 grid grid-cols-1 gap-6">
-            {stats.map((stat, index) => (
-              <motion.div
-                key={stat.title}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover="hover"
-                variants={cardVariants}
-                className="flex items-start gap-4 p-6 rounded-2xl bg-white dark:bg-dark-card border border-neutral-200/60 dark:border-dark-border shadow-sm transition-all duration-350 cursor-pointer"
-              >
-                <motion.div 
-                  variants={iconVariants}
-                  className="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-100 dark:border-white/5 shrink-0"
-                >
-                  {stat.icon}
-                </motion.div>
-                <div className="space-y-1">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-400">
-                    {stat.title}
-                  </h4>
-                  <p className="text-lg font-bold text-neutral-800 dark:text-neutral-200">
-                    {stat.desc}
-                  </p>
-                  <p className="text-sm text-neutral-500 dark:text-slate-300">
-                    {stat.subDesc}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
+            {/* Quick Info Card */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              whileHover="hover"
+              variants={cardVariants}
+              className="p-6 rounded-2xl bg-white dark:bg-dark-card border border-neutral-200/60 dark:border-dark-border shadow-sm space-y-4 cursor-pointer"
+            >
+              <h4 className="font-bold text-lg text-neutral-800 dark:text-neutral-200 border-b border-neutral-100 dark:border-white/5 pb-2">
+                Quick Info
+              </h4>
+              <div className="space-y-3.5">
+                {[
+                  { label: "Name", value: "Muhammad Yaseen" },
+                  { label: "Role", value: "Full Stack Developer" },
+                  { label: "Experience", value: "1–2 Years" },
+                  { label: "Location", value: "Pakistan" },
+                  { label: "Availability", value: "Open to Work", highlight: true },
+                  { label: "Email", value: "mryasinwebdeveloper@gmail.com", isLink: true },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="flex justify-between items-center py-1 border-b border-dashed border-neutral-100 dark:border-white/5 last:border-0"
+                  >
+                    <span className="text-sm font-semibold text-neutral-400 dark:text-neutral-500">
+                      {item.label}
+                    </span>
+                    {item.highlight ? (
+                      <span className="text-xs font-bold bg-primary-500/10 text-primary-600 dark:bg-primary-500/20 dark:text-primary-400 px-2.5 py-0.5 rounded-full">
+                        {item.value}
+                      </span>
+                    ) : item.isLink ? (
+                      <a
+                        href={`mailto:${item.value}`}
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-sm font-bold text-secondary-500 hover:underline hover:text-secondary-600 dark:text-secondary-400 dark:hover:text-secondary-300 break-all"
+                      >
+                        {item.value}
+                      </a>
+                    ) : (
+                      <span className="text-sm font-bold text-neutral-700 dark:text-neutral-300">
+                        {item.value}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </motion.div>
 
             {/* Educational Timeline Card */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.3 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
               whileHover={{ 
                 y: -6, 
                 scale: 1.025,
-                boxShadow: "0 20px 40px -15px rgba(99,102,241,0.4)"
+                boxShadow: "0 20px 40px -15px rgba(16,185,129,0.3)"
               }}
               className="p-6 rounded-2xl bg-gradient-to-br from-primary-500 to-secondary-600 dark:from-primary-600 dark:to-secondary-700 text-white shadow-xl glow-primary space-y-4 cursor-pointer"
             >
-              <h4 className="font-bold text-lg">Academic Excellence</h4>
+              <h4 className="font-bold text-lg">Academic Background</h4>
               <div className="space-y-3">
                 <div className="flex justify-between items-start border-l-2 border-white/30 pl-4 py-1">
                   <div>

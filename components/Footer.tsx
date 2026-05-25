@@ -8,88 +8,126 @@ import { GithubIcon, LinkedinIcon } from "./Icons";
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
-  const navLinks = [
-    { name: "About", href: "/#about" },
+  const primaryLinks = [
+    { name: "About Me", href: "/#about" },
     { name: "Skills", href: "/#skills" },
-    { name: "Projects", href: "/projects" },
+    { name: "Projects", href: "/#projects" },
+  ];
+
+  const secondaryLinks = [
     { name: "Services", href: "/#services" },
     { name: "Experience", href: "/#experience" },
-    { name: "Contact", href: "/contact" },
+    { name: "Contact", href: "/#contact" },
   ];
 
   return (
-    <footer className="bg-white dark:bg-dark-bg border-t border-neutral-100 dark:border-white/5 py-12 relative overflow-hidden">
-      {/* Background gradients */}
-      <div className="absolute bottom-0 right-0 w-[20vw] h-[20vw] rounded-full bg-primary-500/5 blur-[80px] -z-10" />
+    <footer className="relative bg-neutral-950 text-white border-t border-neutral-900 overflow-hidden py-16">
+      {/* Visual background glowing mesh circles */}
+      <div className="absolute bottom-0 right-0 w-[30vw] h-[30vw] rounded-full bg-primary-500/5 blur-[120px] -z-10" />
+      <div className="absolute top-0 left-0 w-[20vw] h-[20vw] rounded-full bg-violet-500/5 blur-[80px] -z-10" />
       
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-neutral-900">
           
-          {/* Logo & Brief Description */}
-          <div className="flex flex-col items-center md:items-start gap-3">
+          {/* Column 1: Logo & Brief Description */}
+          <div className="md:col-span-5 flex flex-col items-start gap-4">
             <Link
               href="/"
-              className="flex items-center gap-2 font-geist-sans font-bold text-xl tracking-tight text-neutral-900 dark:text-white"
+              className="flex items-center gap-2 font-geist-sans font-black text-2xl tracking-tight text-white group"
             >
-              <span className="h-3 w-3 rounded-full bg-primary-500" />
-              MY<span className="text-primary-500">.</span>
+              <span className="h-3.5 w-3.5 rounded-full bg-gradient-to-r from-primary-500 to-orange-500 group-hover:scale-125 transition-transform duration-300" />
+              YASEEN<span className="text-primary-500 font-black">.</span>
             </Link>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 max-w-xs text-center md:text-left leading-relaxed">
-              Engineering high-performance web applications and sleek developer portfolios. Focused on clean code and robust systems.
+            <p className="text-sm text-neutral-400 max-w-sm leading-relaxed font-semibold">
+              {"Let's build something amazing together. I engineer high-performance web applications and sleek digital experiences."}
             </p>
-          </div>
-
-          {/* Quick Links Directory */}
-          <div className="flex flex-wrap justify-center gap-6">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="text-xs font-semibold text-neutral-500 hover:text-primary-500 dark:text-neutral-400 dark:hover:text-primary-400 transition-colors"
+            
+            {/* Social icons */}
+            <div className="flex items-center gap-3 mt-2">
+              <a
+                href="https://github.com/mryasinwebdeveloper"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 hover:bg-primary-500 hover:text-white hover:border-primary-500 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary-500/20 text-neutral-400"
+                aria-label="GitHub"
               >
-                {link.name}
-              </Link>
-            ))}
+                <GithubIcon className="h-4.5 w-4.5" />
+              </a>
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 hover:bg-primary-500 hover:text-white hover:border-primary-500 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary-500/20 text-neutral-400"
+                aria-label="LinkedIn"
+              >
+                <LinkedinIcon className="h-4.5 w-4.5" />
+              </a>
+              <a
+                href="mailto:yaseen.swe99@gmail.com"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 hover:bg-primary-500 hover:text-white hover:border-primary-500 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary-500/20 text-neutral-400"
+                aria-label="Email"
+              >
+                <Mail className="h-4.5 w-4.5" />
+              </a>
+            </div>
           </div>
 
-          {/* Social icons */}
-          <div className="flex items-center gap-4">
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-black/5 bg-neutral-50 hover:bg-neutral-100 hover:text-black dark:border-white/5 dark:bg-neutral-900 dark:hover:bg-neutral-850 dark:text-neutral-400 dark:hover:text-white transition-all hover:scale-105"
-              aria-label="GitHub"
-            >
-              <GithubIcon className="h-4.5 w-4.5" />
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-black/5 bg-neutral-50 hover:bg-neutral-100 hover:text-primary-600 dark:border-white/5 dark:bg-neutral-900 dark:hover:bg-neutral-850 dark:text-neutral-400 dark:hover:text-primary-400 transition-all hover:scale-105"
-              aria-label="LinkedIn"
-            >
-              <LinkedinIcon className="h-4.5 w-4.5" />
-            </a>
-            <a
-              href="mailto:yaseen.swe99@gmail.com"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-black/5 bg-neutral-50 hover:bg-neutral-100 hover:text-primary-600 dark:border-white/5 dark:bg-neutral-900 dark:hover:bg-neutral-850 dark:text-neutral-400 dark:hover:text-primary-400 transition-all hover:scale-105"
-              aria-label="Email"
-            >
-              <Mail className="h-4.5 w-4.5" />
-            </a>
+          {/* Column 2: Navigation Directory */}
+          <div className="md:col-span-3 flex flex-col items-start gap-4">
+            <h4 className="text-[10px] uppercase font-mono font-bold tracking-widest text-primary-400">
+              Navigation
+            </h4>
+            <div className="flex flex-col gap-3">
+              {primaryLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className="text-sm font-semibold text-neutral-400 hover:text-white transition-colors"
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Column 3: Services Directory */}
+          <div className="md:col-span-2 flex flex-col items-start gap-4">
+            <h4 className="text-[10px] uppercase font-mono font-bold tracking-widest text-primary-400">
+              Explore
+            </h4>
+            <div className="flex flex-col gap-3">
+              {secondaryLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className="text-sm font-semibold text-neutral-400 hover:text-white transition-colors"
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Column 4: Location details */}
+          <div className="md:col-span-2 flex flex-col items-start gap-4 font-mono text-xs text-neutral-400">
+            <h4 className="text-[10px] uppercase font-mono font-bold tracking-widest text-primary-400">
+              Details
+            </h4>
+            <div className="space-y-2">
+              <p className="font-semibold text-neutral-300">Islamabad, PK</p>
+              <p className="text-[10px] text-neutral-500">Available globally for remote contracts and team partnerships.</p>
+            </div>
           </div>
 
         </div>
 
-        {/* Separator & Copy */}
-        <div className="mt-8 pt-8 border-t border-neutral-150 dark:border-neutral-850 flex flex-col sm:flex-row items-center justify-between gap-4 text-center">
-          <p className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400">
+        {/* Bottom Bar Separator & Copy */}
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center">
+          <p className="text-xs font-semibold text-neutral-500">
             &copy; {currentYear} Muhammad Yaseen. All Rights Reserved.
           </p>
-          <p className="text-[10px] text-neutral-400 dark:text-white/40">
-            Crafted with Next.js 15, TypeScript & Tailwind CSS. Deployed on Vercel.
+          <p className="text-[10px] text-neutral-600 font-mono">
+            Next.js 15 • TypeScript • Tailwind CSS • Vercel
           </p>
         </div>
 

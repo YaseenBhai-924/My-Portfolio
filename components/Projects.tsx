@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Section from "./Section";
+import Image from "next/image";
 import { ExternalLink, ArrowRight } from "lucide-react";
 import { GithubIcon } from "./Icons";
 import { motion } from "framer-motion";
@@ -15,39 +16,43 @@ export interface Project {
   tech: string[];
   githubUrl: string;
   liveUrl: string;
+  imageUrl?: string;
   imageType: "dashboard" | "ecommerce" | "saas" | "portfolio";
 }
 
 export const featuredProjects: Project[] = [
   {
-    id: "collabspace",
-    title: "CollabSpace - Multi-tenant Task Manager",
+    id: "careerrise",
+    title: "CareerRise",
     category: "Full Stack",
-    description: "A collaborative real-time team management dashboard. Employs MongoDB, Express.js, and Node.js for backend processing, paired with Supabase subscription channels for instant state synchronization.",
-    tech: ["MongoDB", "Express.js", "React.js", "Node.js", "Supabase", "Tailwind CSS"],
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com",
+    description: "CareerRise is a modern career development platform designed to help professionals and job seekers grow their careers. It provides smart tools for job discovery, resume building, and career guidance — all in one place.",
+    tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
+    githubUrl: "https://github.com/mryasinwebdeveloper",
+    liveUrl: "https://www.careerrise.com.au/",
+    imageUrl: "/Career Rise.PNG",
     imageType: "dashboard",
   },
   {
-    id: "novacommerce",
-    title: "NovaCommerce - Dynamic E-Commerce",
-    category: "Frontend",
-    description: "A high-performance storefront featuring client-side faceted searching, modern cart animations, and rapid static generation. Optimized fully for high-performance lighthouse metrics.",
-    tech: ["Next.js 15", "TypeScript", "Tailwind CSS", "Framer Motion", "Firebase"],
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com",
-    imageType: "ecommerce",
+    id: "prokitchen",
+    title: "ProKitchen",
+    category: "Full Stack",
+    description: "ProKitchen is a smart kitchen management web app tailored for restaurants and catering businesses. It streamlines kitchen operations, order management, and menu planning in a simple dashboard interface.",
+    tech: ["React.js", "Express.js", "MongoDB", "Node.js", "CSS3"],
+    githubUrl: "https://github.com/mryasinwebdeveloper",
+    liveUrl: "https://prokitchenconnect.com.au/",
+    imageUrl: "/Prokitchen.PNG",
+    imageType: "saas",
   },
   {
-    id: "bizcore",
-    title: "BizCore SaaS Analytics Portal",
-    category: "SaaS",
-    description: "An enterprise-grade metrics dashboard and automation platform. Engineered with robust Git flow standards, automated Azure DevOps deployments, and seamless EmailJS reporting integrations.",
-    tech: ["Next.js", "Node.js", "Azure DevOps", "EmailJS", "MongoDB"],
-    githubUrl: "https://github.com",
-    liveUrl: "https://example.com",
-    imageType: "saas",
+    id: "smart-guard",
+    title: "Smart Guard",
+    category: "Full Stack",
+    description: "Smart Guard is a security management web application built for modern businesses. It provides intelligent monitoring, guard scheduling, and incident reporting tools to keep operations safe and organized.",
+    tech: ["MERN Stack", "Tailwind CSS", "REST APIs"],
+    githubUrl: "https://github.com/mryasinwebdeveloper",
+    liveUrl: "https://www.smartguardgroup.com.au/",
+    imageUrl: "/Smart Guard.PNG",
+    imageType: "portfolio",
   },
 ];
 
@@ -236,8 +241,18 @@ export default function Projects() {
               className="group flex flex-col h-full rounded-2xl bg-white dark:bg-dark-card border border-neutral-200/60 dark:border-white/5 shadow-md hover:border-primary-500/20 dark:hover:border-primary-400/20 overflow-hidden transition-all duration-300"
             >
               {/* Animated Graphic Preview Container */}
-              <div className="h-48 relative overflow-hidden border-b border-neutral-150 dark:border-neutral-800">
-                <ProjectImage type={project.imageType} />
+              <div className="h-48 relative overflow-hidden border-b border-neutral-150 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900">
+                {project.imageUrl ? (
+                  <Image
+                    src={project.imageUrl}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                ) : (
+                  <ProjectImage type={project.imageType} />
+                )}
                 
                 {/* Tech category badge overlay */}
                 <span className="absolute top-3 left-3 bg-neutral-900/90 text-white text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 rounded-full border border-white/10 backdrop-blur-md">

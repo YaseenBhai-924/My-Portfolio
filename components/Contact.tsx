@@ -68,55 +68,48 @@ export default function Contact() {
   };
 
   return (
-    <Section id="contact" className="relative">
-      {/* Background gradients */}
-      <div className="absolute top-[20%] right-[10%] w-[30vw] h-[30vw] rounded-full bg-primary-500/5 blur-[120px] animate-blob -z-10" />
+    <Section id="contact" className="relative overflow-hidden">
+      {/* Dynamic backdrop blobs */}
+      <div className="absolute top-[20%] right-[10%] w-[35vw] h-[35vw] rounded-full bg-primary-500/5 blur-[120px] -z-10 animate-blob" />
+      <div className="absolute bottom-[10%] left-[5%] w-[25vw] h-[25vw] rounded-full bg-violet-500/5 blur-[100px] -z-10" />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-xs font-bold text-primary-600 dark:text-primary-400 uppercase tracking-widest mb-3">
-            Get In Touch
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-primary-500/10 text-primary-600 dark:text-primary-400 border border-primary-500/20 mb-4 tracking-wider uppercase">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary-500 animate-pulse" />
+            Connect
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-white leading-tight">
+            {"Let's Collaborate on Your "}<span className="bg-gradient-to-r from-primary-500 to-orange-500 bg-clip-text text-transparent">Next Venture</span>
           </h2>
-          <p className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-white">
-            {"Let's Collaborate on Your Next Venture"}
-          </p>
           <div className="mt-4 h-1 w-12 bg-primary-500 rounded-full mx-auto" />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Contact Details Card */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-6">
-            <motion.div 
-              whileHover={{ y: -6, scale: 1.01 }}
-              transition={{ type: "spring", stiffness: 350, damping: 20 }}
-              className="p-8 rounded-2xl bg-white dark:bg-dark-card border border-neutral-200/60 dark:border-dark-border shadow-sm space-y-8 flex-1"
-            >
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            <div className="p-8 rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10 shadow-lg backdrop-blur-xl space-y-8 flex-1">
               <div className="space-y-2">
                 <h3 className="font-extrabold text-2xl text-neutral-800 dark:text-white">
                   Contact Information
                 </h3>
-                <p className="text-sm text-neutral-500 dark:text-slate-300 leading-relaxed">
+                <p className="text-sm text-neutral-500 dark:text-slate-300 leading-relaxed font-semibold">
                   Have an innovative idea, need full-stack troubleshooting, or seeking a collaborative software engineer? Reach out directly.
                 </p>
               </div>
 
-              <div className="space-y-6">
+              <div className="space-y-4">
                 <motion.div 
-                  whileHover="hover"
-                  className="flex items-start gap-4 cursor-pointer"
+                  whileHover={{ y: -4, scale: 1.02 }}
+                  className="flex items-center gap-4 p-4 rounded-xl border border-neutral-100 dark:border-white/5 bg-neutral-50/50 dark:bg-neutral-950/20 hover:bg-white dark:hover:bg-neutral-900/50 hover:border-primary-500/20 dark:hover:border-primary-400/20 hover:shadow-md transition-all duration-300 group cursor-pointer"
                 >
-                  <motion.div 
-                    variants={{
-                      hover: { scale: 1.15, rotate: 10 }
-                    }}
-                    className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-100 dark:border-white/5 text-primary-500 shrink-0"
-                  >
+                  <div className="p-3.5 rounded-xl bg-primary-50 dark:bg-primary-950/30 border border-primary-500/10 text-primary-500 shrink-0 group-hover:scale-110 transition-transform">
                     <Mail className="h-5 w-5" />
-                  </motion.div>
+                  </div>
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-400">
+                    <h4 className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
                       Send an Email
                     </h4>
                     <a
@@ -129,19 +122,14 @@ export default function Contact() {
                 </motion.div>
 
                 <motion.div 
-                  whileHover="hover"
-                  className="flex items-start gap-4 cursor-pointer"
+                  whileHover={{ y: -4, scale: 1.02 }}
+                  className="flex items-center gap-4 p-4 rounded-xl border border-neutral-100 dark:border-white/5 bg-neutral-50/50 dark:bg-neutral-950/20 hover:bg-white dark:hover:bg-neutral-900/50 hover:border-primary-500/20 dark:hover:border-primary-400/20 hover:shadow-md transition-all duration-300 group cursor-pointer"
                 >
-                  <motion.div 
-                    variants={{
-                      hover: { scale: 1.15, rotate: 10 }
-                    }}
-                    className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-100 dark:border-white/5 text-emerald-500 shrink-0"
-                  >
+                  <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-500/10 text-emerald-500 shrink-0 group-hover:scale-110 transition-transform">
                     <MapPin className="h-5 w-5" />
-                  </motion.div>
+                  </div>
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-400">
+                    <h4 className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
                       Location
                     </h4>
                     <p className="text-base font-semibold text-neutral-800 dark:text-neutral-200">
@@ -151,19 +139,14 @@ export default function Contact() {
                 </motion.div>
 
                 <motion.div 
-                  whileHover="hover"
-                  className="flex items-start gap-4 cursor-pointer"
+                  whileHover={{ y: -4, scale: 1.02 }}
+                  className="flex items-center gap-4 p-4 rounded-xl border border-neutral-100 dark:border-white/5 bg-neutral-50/50 dark:bg-neutral-950/20 hover:bg-white dark:hover:bg-neutral-900/50 hover:border-primary-500/20 dark:hover:border-primary-400/20 hover:shadow-md transition-all duration-300 group cursor-pointer"
                 >
-                  <motion.div 
-                    variants={{
-                      hover: { scale: 1.15, rotate: 10 }
-                    }}
-                    className="p-3.5 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-100 dark:border-white/5 text-violet-500 shrink-0"
-                  >
+                  <div className="p-3.5 rounded-xl bg-violet-50 dark:bg-violet-950/30 border border-violet-500/10 text-violet-500 shrink-0 group-hover:scale-110 transition-transform">
                     <Phone className="h-5 w-5" />
-                  </motion.div>
+                  </div>
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-400">
+                    <h4 className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
                       Availability
                     </h4>
                     <p className="text-base font-semibold text-neutral-800 dark:text-neutral-200">
@@ -172,17 +155,36 @@ export default function Contact() {
                   </div>
                 </motion.div>
               </div>
-            </motion.div>
+            </div>
 
-            {/* Glowing developer status card */}
-            <div className="p-6 rounded-2xl bg-gradient-to-br from-neutral-900 to-neutral-950 border border-neutral-800 text-white shadow-xl glow-primary flex flex-col justify-between h-40">
-              <span className="text-[10px] uppercase font-bold tracking-widest text-primary-400">LIVE_STATUS // ENG</span>
-              <p className="text-sm font-semibold leading-relaxed">
-                {"\"Ready to join dynamic code teams, push high-quality merges, and optimize systems.\""}
+            {/* Premium availability console radar */}
+            <div className="p-6 rounded-2xl bg-neutral-950 border border-neutral-800 text-white shadow-xl flex flex-col justify-between h-44 relative overflow-hidden group">
+              <div className="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] opacity-15" />
+              <div className="absolute inset-0 bg-gradient-to-br from-primary-500/5 to-transparent -z-10" />
+              
+              <div className="flex justify-between items-center z-10">
+                <span className="text-[9px] uppercase font-mono font-bold tracking-widest text-primary-400 flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary-400 animate-pulse" />
+                  SYSTEM_STATUS // ONLINE
+                </span>
+                <span className="text-[8px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/20 font-bold uppercase">
+                  Open to Work
+                </span>
+              </div>
+
+              <p className="text-sm font-semibold leading-relaxed text-neutral-200 mt-2 z-10">
+                {"\"Ready to join dynamic code teams, push high-quality merges, and optimize full-stack systems.\""}
               </p>
-              <div className="flex items-center gap-2 text-xs text-neutral-400 border-t border-neutral-800 pt-2">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
-                <span>Synchronized ( Islamabad Time )</span>
+
+              <div className="flex items-center justify-between text-[10px] text-neutral-400 border-t border-neutral-800 pt-3 mt-3 font-mono z-10">
+                <div className="flex items-center gap-2">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                  </span>
+                  <span>Synchronized</span>
+                </div>
+                <span>Islamabad Time (GMT+5)</span>
               </div>
             </div>
 
@@ -190,7 +192,7 @@ export default function Contact() {
 
           {/* Contact Form Card */}
           <div className="lg:col-span-7">
-            <div className="p-8 rounded-2xl bg-white dark:bg-dark-card border border-neutral-200/60 dark:border-white/5 shadow-sm h-full flex flex-col justify-between">
+            <div className="p-8 rounded-2xl bg-white/70 dark:bg-neutral-900/60 border border-neutral-200/60 dark:border-white/10 shadow-lg backdrop-blur-xl h-full flex flex-col justify-between">
               
               <AnimatePresence mode="wait">
                 {status === "success" ? (
@@ -237,7 +239,7 @@ export default function Contact() {
                           onChange={handleChange}
                           required
                           placeholder="John Doe"
-                          className="w-full rounded-xl border border-neutral-200 dark:border-white/5 bg-neutral-50/50 dark:bg-neutral-900/50 px-4 py-3 text-sm text-neutral-800 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 dark:focus:border-primary-400 dark:focus:ring-primary-400 transition-all"
+                          className="w-full rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50/50 dark:bg-neutral-950/40 px-4 py-3.5 text-sm text-neutral-800 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/10 dark:focus:border-primary-400 dark:focus:ring-primary-400/10 shadow-sm transition-all duration-300"
                         />
                       </div>
 
@@ -253,7 +255,7 @@ export default function Contact() {
                           onChange={handleChange}
                           required
                           placeholder="john@example.com"
-                          className="w-full rounded-xl border border-neutral-200 dark:border-white/5 bg-neutral-50/50 dark:bg-neutral-900/50 px-4 py-3 text-sm text-neutral-800 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 dark:focus:border-primary-400 dark:focus:ring-primary-400 transition-all"
+                          className="w-full rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50/50 dark:bg-neutral-950/40 px-4 py-3.5 text-sm text-neutral-800 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/10 dark:focus:border-primary-400 dark:focus:ring-primary-400/10 shadow-sm transition-all duration-300"
                         />
                       </div>
                     </div>
@@ -269,7 +271,7 @@ export default function Contact() {
                         value={formData.subject}
                         onChange={handleChange}
                         placeholder="Inquiry / Partnership Opportunity"
-                        className="w-full rounded-xl border border-neutral-200 dark:border-white/5 bg-neutral-50/50 dark:bg-neutral-900/50 px-4 py-3 text-sm text-neutral-800 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 dark:focus:border-primary-400 dark:focus:ring-primary-400 transition-all"
+                        className="w-full rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50/50 dark:bg-neutral-950/40 px-4 py-3.5 text-sm text-neutral-800 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/10 dark:focus:border-primary-400 dark:focus:ring-primary-400/10 shadow-sm transition-all duration-300"
                       />
                     </div>
 
@@ -285,7 +287,7 @@ export default function Contact() {
                         required
                         rows={5}
                         placeholder="Hello, I would like to build a web application..."
-                        className="w-full rounded-xl border border-neutral-200 dark:border-white/5 bg-neutral-50/50 dark:bg-neutral-900/50 px-4 py-3 text-sm text-neutral-800 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 dark:focus:border-primary-400 dark:focus:ring-primary-400 transition-all resize-none"
+                        className="w-full rounded-xl border border-neutral-200 dark:border-white/10 bg-neutral-50/50 dark:bg-neutral-950/40 px-4 py-3.5 text-sm text-neutral-800 dark:text-white placeholder:text-neutral-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500/10 dark:focus:border-primary-400 dark:focus:ring-primary-400/10 shadow-sm transition-all duration-300 resize-none"
                       />
                     </div>
 
@@ -301,7 +303,7 @@ export default function Contact() {
                       disabled={status === "sending"}
                       whileHover="hover"
                       whileTap={{ scale: 0.98 }}
-                      className="w-full rounded-full bg-primary-600 px-6 py-4 text-sm font-semibold text-white shadow-md hover:bg-primary-700 transition-all glow-primary flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed overflow-hidden relative group"
+                      className="w-full rounded-full bg-gradient-to-r from-primary-600 via-primary-500 to-primary-600 bg-[length:200%_auto] hover:bg-right px-6 py-4 text-sm font-bold text-white shadow-lg hover:shadow-primary-500/20 transition-all duration-500 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed overflow-hidden relative group"
                     >
                       {status === "sending" ? (
                         <>

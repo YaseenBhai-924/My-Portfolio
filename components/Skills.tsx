@@ -13,26 +13,24 @@ interface Skill {
 
 const skills: Skill[] = [
   // Frontend
-  { name: "React.js", category: "frontend", level: 95, icon: "React" },
-  { name: "Next.js", category: "frontend", level: 90, icon: "Next" },
-  { name: "TypeScript", category: "frontend", level: 85, icon: "TS" },
-  { name: "JavaScript", category: "frontend", level: 92, icon: "JS" },
-  { name: "Tailwind CSS", category: "frontend", level: 95, icon: "TW" },
-  { name: "HTML5 & CSS3", category: "frontend", level: 95, icon: "HTML" },
+  { name: "HTML5", category: "frontend", level: 90, icon: "HTML" },
+  { name: "CSS3", category: "frontend", level: 88, icon: "CSS" },
+  { name: "JavaScript (ES6+)", category: "frontend", level: 85, icon: "JS" },
+  { name: "React.js", category: "frontend", level: 85, icon: "React" },
+  { name: "Next.js", category: "frontend", level: 80, icon: "Next" },
+  { name: "Tailwind CSS", category: "frontend", level: 88, icon: "TW" },
   
-  // Backend & Databases
-  { name: "Node.js", category: "backend", level: 88, icon: "Node" },
-  { name: "Express.js", category: "backend", level: 90, icon: "Exp" },
-  { name: "MongoDB", category: "backend", level: 85, icon: "MDB" },
-  { name: "Supabase", category: "backend", level: 82, icon: "Supa" },
-  { name: "Firebase", category: "backend", level: 85, icon: "Fire" },
+  // Backend
+  { name: "Node.js", category: "backend", level: 78, icon: "Node" },
+  { name: "Express.js", category: "backend", level: 78, icon: "Exp" },
+  { name: "MongoDB", category: "backend", level: 75, icon: "MDB" },
+  { name: "REST APIs", category: "backend", level: 80, icon: "API" },
   
-  // Tools & DevOps
-  { name: "Git & GitHub", category: "tools", level: 90, icon: "Git" },
-  { name: "Azure DevOps", category: "tools", level: 78, icon: "Azure" },
-  { name: "EmailJS", category: "tools", level: 92, icon: "EJS" },
-  { name: "RESTful APIs", category: "tools", level: 90, icon: "API" },
-  { name: "Package Managers (npm)", category: "tools", level: 92, icon: "npm" },
+  // Tools & Others
+  { name: "Git & GitHub", category: "tools", level: 85, icon: "Git" },
+  { name: "VS Code", category: "tools", level: 92, icon: "VSC" },
+  { name: "Postman", category: "tools", level: 88, icon: "Post" },
+  { name: "Vercel / Netlify", category: "tools", level: 90, icon: "Ver" },
 ];
 
 export default function Skills() {

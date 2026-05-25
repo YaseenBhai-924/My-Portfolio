@@ -18,7 +18,7 @@ const navItems: NavItem[] = [
   { name: "Home", href: "/", isSection: false },
   { name: "About", href: "/#about", isSection: true, sectionId: "about" },
   { name: "Skills", href: "/#skills", isSection: true, sectionId: "skills" },
-  { name: "Projects", href: "/projects", isSection: false },
+  { name: "Projects", href: "/#projects", isSection: true, sectionId: "projects" },
   { name: "Services", href: "/#services", isSection: true, sectionId: "services" },
   { name: "Experience", href: "/#experience", isSection: true, sectionId: "experience" },
   { name: "Contact", href: "/contact", isSection: false },

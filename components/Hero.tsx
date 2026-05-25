@@ -8,6 +8,44 @@ import { GithubIcon, LinkedinIcon } from "./Icons";
 import { motion } from "framer-motion";
 
 export default function Hero() {
+  const roles = React.useMemo(() => [
+    "Full Stack Developer",
+    "MERN Stack Developer",
+    "React & Next.js Developer",
+    "Frontend & Backend Engineer",
+  ], []);
+
+  const [currentRoleIndex, setCurrentRoleIndex] = React.useState(0);
+  const [currentText, setCurrentText] = React.useState("");
+  const [isDeleting, setIsDeleting] = React.useState(false);
+  const [typingSpeed, setTypingSpeed] = React.useState(100);
+
+  React.useEffect(() => {
+    const handleTyping = () => {
+      const fullText = roles[currentRoleIndex];
+      if (!isDeleting) {
+        setCurrentText(fullText.substring(0, currentText.length + 1));
+        setTypingSpeed(100);
+
+        if (currentText === fullText) {
+          setTypingSpeed(2000);
+          setIsDeleting(true);
+        }
+      } else {
+        setCurrentText(fullText.substring(0, currentText.length - 1));
+        setTypingSpeed(50);
+
+        if (currentText === "") {
+          setIsDeleting(false);
+          setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
+        }
+      }
+    };
+
+    const timer = setTimeout(handleTyping, typingSpeed);
+    return () => clearTimeout(timer);
+  }, [currentText, isDeleting, currentRoleIndex, typingSpeed, roles]);
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -93,10 +131,10 @@ export default function Hero() {
             {/* Tagline Badge */}
             <motion.div
               variants={itemVariants}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary-500/20 bg-primary-50/50 dark:bg-primary-950/20 text-primary-600 dark:text-primary-400 text-xs font-bold tracking-wide uppercase shadow-sm"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary-500/20 bg-primary-500/10 text-primary-600 dark:bg-primary-500/15 dark:text-primary-400 text-xs font-bold tracking-wide uppercase shadow-sm"
             >
               <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              Mid-level Web Developer // ProWeb Technologies
+              Full Stack Developer // Portfolio
             </motion.div>
 
             {/* Name */}
@@ -104,18 +142,22 @@ export default function Hero() {
               variants={itemVariants}
               className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-neutral-900 dark:text-white leading-[1.1]"
             >
-              Hi, I am{" "}
+              {"Hi, I'm "}{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-500 to-secondary-500 dark:from-primary-400 dark:to-secondary-400">
                 Muhammad Yaseen
               </span>
             </motion.h1>
 
-            {/* Role Header */}
+            {/* Role Header with Typewriter Effect */}
             <motion.h2
               variants={itemVariants}
-              className="text-xl sm:text-2xl font-extrabold text-neutral-800 dark:text-neutral-200"
+              className="text-xl sm:text-2xl font-extrabold text-neutral-800 dark:text-neutral-200 min-h-[36px] flex items-center justify-center lg:justify-start"
             >
-              Mid-level Web Developer & Software Engineer
+              <span className="text-neutral-500 dark:text-neutral-400 mr-2">I am a</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-500 to-secondary-500 dark:from-primary-400 dark:to-secondary-400 inline-block relative font-extrabold">
+                {currentText}
+                <span className="inline-block w-[3px] h-[22px] bg-secondary-500 dark:bg-secondary-400 ml-1 animate-pulse" />
+              </span>
             </motion.h2>
 
             {/* Paragraph Bio */}
@@ -123,11 +165,7 @@ export default function Hero() {
               variants={itemVariants}
               className="text-base sm:text-lg text-neutral-600 dark:text-slate-300 max-w-2xl leading-relaxed mx-auto lg:mx-0 font-medium"
             >
-              A results-driven Mid-level Web Developer with **1.5+ years of
-              dedicated professional experience at ProWeb Technologies**.
-              Specializing in architectural system designs and production-ready
-              web platforms constructed via the MERN stack, Next.js, and robust
-              cloud configurations like Supabase and Firebase.
+              {"I build fast, modern, and scalable web applications — from pixel-perfect frontends to powerful backends. Let's turn your ideas into reality."}
             </motion.p>
 
             {/* Social Profile Links */}
@@ -138,7 +176,7 @@ export default function Hero() {
               <motion.a
                 whileHover={{ y: -4, scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
-                href="https://github.com"
+                href="https://github.com/mryasinwebdeveloper"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/50 text-neutral-700 hover:text-black dark:border-white/10 dark:bg-neutral-900/50 dark:text-neutral-300 dark:hover:text-white transition-colors shadow-sm"
@@ -183,7 +221,7 @@ export default function Hero() {
                 onClick={handleScrollToProjects}
                 className="group flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-primary-600 px-6 py-3.5 text-sm font-semibold text-white shadow-md hover:bg-primary-700 transition-all glow-primary cursor-pointer"
               >
-                View Projects
+                View My Work
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </motion.a>
               <motion.div
@@ -195,7 +233,7 @@ export default function Hero() {
                   href="/contact"
                   className="flex w-full items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white/50 px-6 py-3.5 text-sm font-semibold text-neutral-700 hover:bg-neutral-50 dark:border-white/10 dark:bg-neutral-900/50 dark:text-neutral-300 dark:hover:bg-neutral-800 transition-all shadow-sm"
                 >
-                  {"Let's Talk"}
+                  {"Hire Me"}
                 </Link>
               </motion.div>
             </motion.div>

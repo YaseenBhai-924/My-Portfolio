@@ -2,7 +2,7 @@
 
 import React from "react";
 import Section from "./Section";
-import { Briefcase, GraduationCap, Calendar, ShieldCheck } from "lucide-react";
+import { Briefcase, Calendar, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
 
 interface ExperienceItem {
@@ -17,53 +17,26 @@ interface ExperienceItem {
 const experienceData: ExperienceItem[] = [
   {
     icon: <Briefcase className="h-5 w-5 text-primary-500" />,
-    role: "Mid-level Web Developer",
-    organization: "ProWeb Technologies",
-    period: "2024 – Present (1.5+ Years)",
+    role: "Full Stack Developer",
+    organization: "Freelance / Self-Employed",
+    period: "2023 – Present",
     type: "work",
     description: [
-      "Architect and maintain high-performance full-stack web applications using the MERN stack, Next.js, and TypeScript, delivering robust user interfaces and responsive API workflows.",
-      "Lead frontend optimization strategies, implementing modular code designs, static generation rendering (ISR/SSG), and HSL-tailored premium UI components.",
-      "Integrate serverless capabilities and real-time event listeners utilizing Supabase and Firebase for instant data synchronization across clients.",
-      "Oversee developer git workflows, coordinating structured branch policies, performing peer-reviews on pull requests, and resolving complex merge conflicts.",
-      "Manage end-to-end DevOps cycles, designing automated deployment pipelines in Azure DevOps and hosting systems on custom cloud structures."
+      "Working with clients to build full stack web applications using the MERN stack and Next.js.",
+      "Delivered multiple high-end projects including CareerRise, Commercial Kitchen, ProKitchen, and Smart Guard.",
+      "Owner of end-to-end engineering cycles covering REST API development, responsive UI design, and database management."
     ],
   },
   {
     icon: <Briefcase className="h-5 w-5 text-secondary-500" />,
-    role: "Full-Stack Developer",
-    organization: "Real-World Projects & Collaboration",
-    period: "2023 – 2024",
+    role: "Frontend Developer",
+    organization: "Personal Projects & Learning",
+    period: "2022 – 2023",
     type: "work",
     description: [
-      "Engineered high-performance web applications ranging from SaaS platforms to complex e-commerce structures, utilizing React.js, Next.js, and Node.js.",
-      "Thrived in agile developer teams managing Git version control: successfully created structured branch flows, coordinated pull requests, and resolved merge conflicts.",
-      "Engineered robust client-side and server-side integrations, utilizing MongoDB for data storage alongside Supabase and Firebase for real-time APIs.",
-      "Orchestrated robust DevOps flows, automating builds and deploying services via Azure DevOps pipelines and Vercel hosting.",
-      "Debugged production-level logic errors, refactored slow DB queries, and optimized code rendering to ensure seamless responsive UI transitions.",
-    ],
-  },
-  {
-    icon: <GraduationCap className="h-5 w-5 text-emerald-500" />,
-    role: "Bachelor of Science in Software Engineering",
-    organization: "International Islamic University, Islamabad",
-    period: "2021 – 2025",
-    type: "education",
-    description: [
-      "Obtained standard theoretical and practical training in Software Architecture, Algorithms, Databases, Web Engineering, and Project Management.",
-      "Led university project groups as head programmer, applying Agile Scrum methods to deliver working software artifacts within deadlines.",
-      "Solidified command over data modeling, clean code architecture, and structured analytical problem-solving.",
-    ],
-  },
-  {
-    icon: <GraduationCap className="h-5 w-5 text-slate-400" />,
-    role: "FSc Pre-Engineering",
-    organization: "Concordia College Nowshera",
-    period: "2019 – 2021",
-    type: "education",
-    description: [
-      "Completed higher secondary education focusing on advanced Mathematics, Physics, and analytical logic.",
-      "Laid the essential mathematical and quantitative groundwork crucial for computing, algorithmic thinking, and computer science concepts.",
+      "Built and deployed multiple responsive frontend applications using HTML, CSS, JavaScript, and React.js.",
+      "Focused on responsive designs, component-based architectures, and modern UI/UX practices.",
+      "Practiced clean coding structures, version control with Git & GitHub, and modern layout principles."
     ],
   },
 ];

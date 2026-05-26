@@ -19,7 +19,7 @@ const experienceData: ExperienceItem[] = [
     icon: <Briefcase className="h-5 w-5 text-primary-500" />,
     role: "Full Stack Developer",
     organization: "Freelance / Self-Employed",
-    period: "2023 – Present",
+    period: "2025 – Present",
     type: "work",
     description: [
       "Working with clients to build full stack web applications using the MERN stack and Next.js.",
@@ -31,7 +31,7 @@ const experienceData: ExperienceItem[] = [
     icon: <Briefcase className="h-5 w-5 text-secondary-500" />,
     role: "Frontend Developer",
     organization: "Personal Projects & Learning",
-    period: "2022 – 2023",
+    period: "2024 – 2025",
     type: "work",
     description: [
       "Built and deployed multiple responsive frontend applications using HTML, CSS, JavaScript, and React.js.",

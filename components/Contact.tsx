@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import Section from "./Section";
-import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Phone } from "lucide-react";
+import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Phone, Clock } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import emailjs from "@emailjs/browser";
 
@@ -113,10 +113,30 @@ export default function Contact() {
                       Send an Email
                     </h4>
                     <a
-                      href="mailto:yaseen.swe99@gmail.com"
+                      href="mailto:yaseenofficial.webdev@gmail.com"
                       className="text-base font-semibold text-neutral-800 dark:text-neutral-200 hover:text-primary-500 transition-colors font-mono"
                     >
-                      yaseen.swe99@gmail.com
+                      yaseenofficial.webdev@gmail.com
+                    </a>
+                  </div>
+                </motion.div>
+
+                <motion.div 
+                  whileHover={{ y: -4, scale: 1.02 }}
+                  className="flex items-center gap-4 p-4 rounded-xl border border-neutral-100 dark:border-white/5 bg-neutral-50/50 dark:bg-neutral-950/20 hover:bg-white dark:hover:bg-neutral-900/50 hover:border-primary-500/20 dark:hover:border-primary-400/20 hover:shadow-md transition-all duration-300 group cursor-pointer"
+                >
+                  <div className="p-3.5 rounded-xl bg-violet-50 dark:bg-violet-950/30 border border-violet-500/10 text-violet-500 shrink-0 group-hover:scale-110 transition-transform">
+                    <Phone className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h4 className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                      Call / WhatsApp
+                    </h4>
+                    <a
+                      href="tel:+923329065131"
+                      className="text-base font-semibold text-neutral-800 dark:text-neutral-200 hover:text-primary-500 transition-colors font-mono"
+                    >
+                      +92 332 9065131
                     </a>
                   </div>
                 </motion.div>
@@ -142,8 +162,8 @@ export default function Contact() {
                   whileHover={{ y: -4, scale: 1.02 }}
                   className="flex items-center gap-4 p-4 rounded-xl border border-neutral-100 dark:border-white/5 bg-neutral-50/50 dark:bg-neutral-950/20 hover:bg-white dark:hover:bg-neutral-900/50 hover:border-primary-500/20 dark:hover:border-primary-400/20 hover:shadow-md transition-all duration-300 group cursor-pointer"
                 >
-                  <div className="p-3.5 rounded-xl bg-violet-50 dark:bg-violet-950/30 border border-violet-500/10 text-violet-500 shrink-0 group-hover:scale-110 transition-transform">
-                    <Phone className="h-5 w-5" />
+                  <div className="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-500/10 text-blue-500 shrink-0 group-hover:scale-110 transition-transform">
+                    <Clock className="h-5 w-5" />
                   </div>
                   <div>
                     <h4 className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
@@ -201,20 +221,32 @@ export default function Contact() {
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
-                    className="flex flex-col items-center justify-center text-center space-y-4 py-16"
+                    className="flex flex-col items-center justify-center text-center space-y-5 py-12"
                   >
-                    <CheckCircle2 className="h-16 w-16 text-emerald-500 animate-bounce" />
-                    <h3 className="text-2xl font-extrabold text-neutral-800 dark:text-white">
-                      Message Dispatched!
-                    </h3>
-                    <p className="text-sm text-neutral-500 dark:text-slate-300 max-w-sm leading-relaxed">
-                      Thank you for reaching out, Muhammad Yaseen will review your inquiry and connect with you shortly.
-                    </p>
+                    {/* Icon with ring */}
+                    <div className="relative">
+                      <div className="absolute inset-0 rounded-full bg-emerald-500/20 animate-ping" />
+                      <div className="relative p-4 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/20">
+                        <CheckCircle2 className="h-12 w-12 text-emerald-500" />
+                      </div>
+                    </div>
+
+                    {/* Text */}
+                    <div className="space-y-2">
+                      <h3 className="text-2xl font-extrabold text-neutral-800 dark:text-white">
+                        Message Sent Successfully!
+                      </h3>
+                      <p className="text-sm text-neutral-500 dark:text-slate-300 max-w-sm leading-relaxed">
+                        Thank you for reaching out. Muhammad Yaseen will review your message and get back to you shortly.
+                      </p>
+                    </div>
+
+                    {/* Button — fully visible in both light & dark */}
                     <button
                       onClick={() => setStatus("idle")}
-                      className="rounded-full bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-850 dark:hover:bg-neutral-800 text-xs font-bold text-neutral-700 dark:text-neutral-300 px-6 py-2.5 transition-all"
+                      className="mt-2 inline-flex items-center gap-2 rounded-full border border-neutral-300 dark:border-white/10 bg-white dark:bg-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-700 text-sm font-semibold text-neutral-700 dark:text-neutral-200 px-6 py-2.5 transition-all shadow-sm"
                     >
-                      Send Another Message
+                      ↩ Send Another Message
                     </button>
                   </motion.div>
                 ) : (

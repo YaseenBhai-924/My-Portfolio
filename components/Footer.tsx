@@ -30,7 +30,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-12 border-b border-neutral-900">
           
           {/* Column 1: Logo & Brief Description */}
-          <div className="md:col-span-5 flex flex-col items-start gap-4">
+          <div className="md:col-span-4 flex flex-col items-start gap-4">
             <Link
               href="/"
               className="flex items-center gap-2 font-geist-sans font-black text-2xl tracking-tight text-white group"
@@ -54,7 +54,7 @@ export default function Footer() {
                 <GithubIcon className="h-4.5 w-4.5" />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/muhammadyaseen002"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-10 w-10 items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 hover:bg-primary-500 hover:text-white hover:border-primary-500 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary-500/20 text-neutral-400"
@@ -63,7 +63,7 @@ export default function Footer() {
                 <LinkedinIcon className="h-4.5 w-4.5" />
               </a>
               <a
-                href="mailto:yaseen.swe99@gmail.com"
+                href="mailto:yaseenofficial.webdev@gmail.com"
                 className="flex h-10 w-10 items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 hover:bg-primary-500 hover:text-white hover:border-primary-500 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary-500/20 text-neutral-400"
                 aria-label="Email"
               >
@@ -73,7 +73,7 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Navigation Directory */}
-          <div className="md:col-span-3 flex flex-col items-start gap-4">
+          <div className="md:col-span-2 flex flex-col items-start gap-4">
             <h4 className="text-[10px] uppercase font-mono font-bold tracking-widest text-primary-400">
               Navigation
             </h4>
@@ -108,14 +108,34 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 4: Location details */}
-          <div className="md:col-span-2 flex flex-col items-start gap-4 font-mono text-xs text-neutral-400">
+          {/* Column 4: Contact Details */}
+          <div className="md:col-span-4 flex flex-col items-start gap-4 text-xs text-neutral-400">
             <h4 className="text-[10px] uppercase font-mono font-bold tracking-widest text-primary-400">
-              Details
+              Get in Touch
             </h4>
-            <div className="space-y-2">
-              <p className="font-semibold text-neutral-300">Islamabad, PK</p>
-              <p className="text-[10px] text-neutral-500">Available globally for remote contracts and team partnerships.</p>
+            <div className="space-y-3 font-semibold">
+              <p className="flex items-center gap-2 text-neutral-300">
+                <span className="font-mono text-[9px] text-neutral-500 uppercase tracking-wider">Loc:</span>
+                Islamabad, Pakistan
+              </p>
+              <p className="flex items-center gap-2">
+                <span className="font-mono text-[9px] text-neutral-500 uppercase tracking-wider">Mail:</span>
+                <a
+                  href="mailto:yaseenofficial.webdev@gmail.com"
+                  className="text-neutral-300 hover:text-primary-400 hover:underline transition-colors font-mono break-all text-xs"
+                >
+                  yaseenofficial.webdev@gmail.com
+                </a>
+              </p>
+              <p className="flex items-center gap-2">
+                <span className="font-mono text-[9px] text-neutral-500 uppercase tracking-wider">Call:</span>
+                <a
+                  href="tel:+923329065131"
+                  className="text-neutral-300 hover:text-primary-400 hover:underline transition-colors font-mono text-xs"
+                >
+                  +92 332 9065131
+                </a>
+              </p>
             </div>
           </div>
 

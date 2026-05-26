@@ -67,11 +67,12 @@ export default function About() {
               <div className="space-y-3.5">
                 {[
                   { label: "Name", value: "Muhammad Yaseen" },
-                  { label: "Role", value: "Full Stack Developer" },
+                  { label: "Role", value: "Full-Stack Software Engineer" },
                   { label: "Experience", value: "1–2 Years" },
                   { label: "Location", value: "Pakistan" },
                   { label: "Availability", value: "Open to Work", highlight: true },
-                  { label: "Email", value: "mryasinwebdeveloper@gmail.com", isLink: true },
+                  { label: "Email", value: "yaseenofficial.webdev@gmail.com", isLink: true },
+                  { label: "Phone", value: "03329065131", isLink: true },
                 ].map((item) => (
                   <div
                     key={item.label}
@@ -86,7 +87,7 @@ export default function About() {
                       </span>
                     ) : item.isLink ? (
                       <a
-                        href={`mailto:${item.value}`}
+                        href={item.label === "Phone" ? `tel:${item.value}` : `mailto:${item.value}`}
                         onClick={(e) => e.stopPropagation()}
                         className="text-sm font-bold text-secondary-500 hover:underline hover:text-secondary-600 dark:text-secondary-400 dark:hover:text-secondary-300 break-all"
                       >

@@ -9,10 +9,10 @@ import { motion } from "framer-motion";
 
 export default function Hero() {
   const roles = React.useMemo(() => [
-    "Full Stack Developer",
-    "MERN Stack Developer",
-    "React & Next.js Developer",
-    "Frontend & Backend Engineer",
+    "Scalable Web Applications",
+    "High-Performance Backends",
+    "Pixel-Perfect Frontends",
+    "Modern Full-Stack Solutions",
   ], []);
 
   const [currentRoleIndex, setCurrentRoleIndex] = React.useState(0);
@@ -134,7 +134,7 @@ export default function Hero() {
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary-500/20 bg-primary-500/10 text-primary-600 dark:bg-primary-500/15 dark:text-primary-400 text-xs font-bold tracking-wide uppercase shadow-sm"
             >
               <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              Full Stack Developer // Portfolio
+              Available for Work // Full-Stack Engineer
             </motion.div>
 
             {/* Name */}
@@ -153,7 +153,7 @@ export default function Hero() {
               variants={itemVariants}
               className="text-xl sm:text-2xl font-extrabold text-neutral-800 dark:text-neutral-200 min-h-[36px] flex items-center justify-center lg:justify-start"
             >
-              <span className="text-neutral-500 dark:text-neutral-400 mr-2">I am a</span>
+              <span className="text-neutral-500 dark:text-neutral-400 mr-2">I build</span>
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-500 to-secondary-500 dark:from-primary-400 dark:to-secondary-400 inline-block relative font-extrabold">
                 {currentText}
                 <span className="inline-block w-[3px] h-[22px] bg-secondary-500 dark:bg-secondary-400 ml-1 animate-pulse" />
@@ -165,7 +165,7 @@ export default function Hero() {
               variants={itemVariants}
               className="text-base sm:text-lg text-neutral-600 dark:text-slate-300 max-w-2xl leading-relaxed mx-auto lg:mx-0 font-medium"
             >
-              {"I build fast, modern, and scalable web applications — from pixel-perfect frontends to powerful backends. Let's turn your ideas into reality."}
+              {"I am a Full-Stack Software Engineer specializing in Next.js, React, Node.js, and TypeScript. I bridge the gap between pixel-perfect frontend experiences and highly optimized, scalable backend systems to build production-ready applications that deliver real business value."}
             </motion.p>
 
             {/* Social Profile Links */}
@@ -187,7 +187,7 @@ export default function Hero() {
               <motion.a
                 whileHover={{ y: -4, scale: 1.1 }}
                 whileTap={{ scale: 0.95 }}
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/in/muhammadyaseen002"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/50 text-neutral-700 hover:text-primary-600 dark:border-white/10 dark:bg-neutral-900/50 dark:text-neutral-300 dark:hover:text-primary-400 transition-colors shadow-sm"

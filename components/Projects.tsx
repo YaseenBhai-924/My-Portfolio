@@ -240,24 +240,40 @@ export default function Projects() {
               transition={{ type: "spring", stiffness: 350, damping: 20 }}
               className="group flex flex-col h-full rounded-2xl bg-white dark:bg-dark-card border border-neutral-200/60 dark:border-white/5 shadow-md hover:border-primary-500/20 dark:hover:border-primary-400/20 overflow-hidden transition-all duration-300"
             >
-              {/* Animated Graphic Preview Container */}
-              <div className="h-48 relative overflow-hidden border-b border-neutral-150 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900">
-                {project.imageUrl ? (
-                  <Image
-                    src={project.imageUrl}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                ) : (
-                  <ProjectImage type={project.imageType} />
-                )}
-                
-                {/* Tech category badge overlay */}
-                <span className="absolute top-3 left-3 bg-neutral-900/90 text-white text-[10px] uppercase font-bold tracking-widest px-2.5 py-1 rounded-full border border-white/10 backdrop-blur-md">
-                  {project.category}
-                </span>
+              {/* Browser Mockup Preview */}
+              <div className="relative overflow-hidden border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900">
+                {/* Browser Chrome Bar */}
+                <div className="flex items-center gap-1.5 px-3 py-2 bg-neutral-200 dark:bg-neutral-800 border-b border-neutral-300 dark:border-neutral-700">
+                  {/* Traffic light dots */}
+                  <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
+                  {/* Fake URL bar */}
+                  <div className="ml-2 flex-1 bg-white dark:bg-neutral-700 rounded-md px-2.5 py-0.5 text-[9px] text-neutral-400 dark:text-neutral-400 font-mono truncate border border-neutral-300 dark:border-neutral-600">
+                    {project.liveUrl.replace("https://", "")}
+                  </div>
+                  {/* Category badge */}
+                  <span className="bg-neutral-900/90 dark:bg-neutral-950 text-white text-[9px] uppercase font-bold tracking-widest px-2 py-0.5 rounded-full border border-white/10 shrink-0">
+                    {project.category}
+                  </span>
+                </div>
+
+                {/* Screenshot */}
+                <div className="relative h-52 overflow-hidden">
+                  {project.imageUrl ? (
+                    <Image
+                      src={project.imageUrl}
+                      alt={project.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
+                    />
+                  ) : (
+                    <ProjectImage type={project.imageType} />
+                  )}
+                  {/* Bottom fade for smooth transition into card body */}
+                  <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white dark:from-dark-card to-transparent pointer-events-none" />
+                </div>
               </div>
 
               {/* Text Information */}

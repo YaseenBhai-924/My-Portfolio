@@ -113,10 +113,10 @@ export default function Contact() {
                       Send an Email
                     </h4>
                     <a
-                      href="mailto:yaseenofficial.webdev@gmail.com"
+                      href="mailto:yaxinqureshi924@gmail.com"
                       className="text-base font-semibold text-neutral-800 dark:text-neutral-200 hover:text-primary-500 transition-colors font-mono"
                     >
-                      yaseenofficial.webdev@gmail.com
+                      yaxinqureshi924@gmail.com
                     </a>
                   </div>
                 </motion.div>

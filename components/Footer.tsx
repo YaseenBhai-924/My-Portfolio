@@ -63,7 +63,7 @@ export default function Footer() {
                 <LinkedinIcon className="h-4.5 w-4.5" />
               </a>
               <a
-                href="mailto:yaseenofficial.webdev@gmail.com"
+                href="mailto:yaxinqureshi924@gmail.com"
                 className="flex h-10 w-10 items-center justify-center rounded-xl border border-neutral-800 bg-neutral-900/60 hover:bg-primary-500 hover:text-white hover:border-primary-500 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-primary-500/20 text-neutral-400"
                 aria-label="Email"
               >
@@ -121,10 +121,10 @@ export default function Footer() {
               <p className="flex items-center gap-2">
                 <span className="font-mono text-[9px] text-neutral-500 uppercase tracking-wider">Mail:</span>
                 <a
-                  href="mailto:yaseenofficial.webdev@gmail.com"
+                  href="mailto:yaxinqureshi924@gmail.com"
                   className="text-neutral-300 hover:text-primary-400 hover:underline transition-colors font-mono break-all text-xs"
                 >
-                  yaseenofficial.webdev@gmail.com
+                  yaxinqureshi924@gmail.com
                 </a>
               </p>
               <p className="flex items-center gap-2">

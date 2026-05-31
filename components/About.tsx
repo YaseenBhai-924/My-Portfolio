@@ -71,7 +71,7 @@ export default function About() {
                   { label: "Experience", value: "1–2 Years" },
                   { label: "Location", value: "Pakistan" },
                   { label: "Availability", value: "Open to Work", highlight: true },
-                  { label: "Email", value: "yaseenofficial.webdev@gmail.com", isLink: true },
+                  { label: "Email", value: "yaxinqureshi924@gmail.com", isLink: true },
                   { label: "Phone", value: "03329065131", isLink: true },
                 ].map((item) => (
                   <div
